@@ -1,0 +1,6 @@
+# Direct dependencies for EXP-05 (CPU-only telemetry/HTTP/plotting; no torch, no model downloads)
+httpx==0.29.0
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+psutil==7.2.2

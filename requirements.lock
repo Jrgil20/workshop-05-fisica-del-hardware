@@ -1,0 +1,24 @@
+# EXP-05 Python dependency lock (exact pins filtered from /tmp/opencode/staging-venv on 2026-12-15)
+# Direct experiment dependencies: httpx numpy pandas matplotlib psutil (CPU-only, no PyTorch).
+httpx==0.29.0
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+psutil==7.2.2
+
+# Transitive runtime dependencies present in the same environment (exact pins).
+anyio==4.16.0
+certifi==2026.11.20
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+h11==0.16.0
+httpcore==1.0.9
+idna==3.22
+kiwisolver==1.5.1
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+typing-extensions==4.16.0
+tzdata==2026.6
