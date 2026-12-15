@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+import json, sys
+args = sys.argv[1:]
+def get(flag, default=None):
+    return args[args.index(flag)+1] if flag in args and args.index(flag)+1 < len(args) else default
+m = get('-m', 'mock.gguf')
+p = get('-p', '0')
+n = int(get('-n', '0') or 0)
+d = get('-d', '0')
+ctk = get('-ctk', 'f16')
+entries = []
+for tok in p.split(','):
+    if tok and int(tok) > 0:
+        ctx = int(tok)
+        entries.append({'test': f'pp{ctx}', 'n_prompt': ctx, 'n_gen': 0, 'avg_ts': 2500.0 + ctx * 0.01, 'stddev_ts': 10.0, 'samples_ts': [1, 2, 3], 'model_filename': m, 'model_type': 'q8_0', 'ngl': 99, 'n_gpu_layers': 99, 'n_threads': 20, 'n_batch': 2048, 'n_ubatch': 512, 'n_ctx': ctx, 'type_k': ctk, 'type_v': ctk})
+if n > 0:
+    depths = [int(x) for x in d.split(',') if x and int(x) > 0] or [0]
+    for depth in depths:
+        entries.append({'test': f'tg{n}', 'n_prompt': 0, 'n_gen': n, 'avg_ts': 55.0, 'stddev_ts': 0.5, 'samples_ts': [1, 2, 3], 'model_filename': m, 'model_type': 'q8_0', 'ngl': 99, 'n_gpu_layers': 99, 'n_threads': 20, 'n_ctx': depth, 'type_k': ctk, 'type_v': ctk})
+print(json.dumps(entries))

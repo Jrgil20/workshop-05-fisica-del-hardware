@@ -1,0 +1,28 @@
+{
+  "backend": "llama-bench",
+  "models_available": [
+    "M1"
+  ],
+  "models_unavailable": [],
+  "cells_ok": [
+    "A1-1k",
+    "A1-8k",
+    "A1-32k",
+    "A1-1k",
+    "A1-8k",
+    "A1-32k",
+    "B1-32k-q8"
+  ],
+  "cells_failed": [],
+  "cells_skipped": [],
+  "elapsed_s": 0.113,
+  "finished_at_utc": "2026-12-15T15:10:07.857Z",
+  "config_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+  "artifacts_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/bench_artifacts",
+  "selected_models": [
+    "M1"
+  ],
+  "suite": "all",
+  "port": 60075,
+  "llama_bench_available": true
+}

@@ -463,8 +463,6 @@ def inspect_gguf(path: str | os.PathLike[str]) -> dict[str, Any]:
                 )
                 result["status"] = "model_unavailable"
                 result["static_valid"] = False
-                mask_models = p.name
-                del mask_models
             elif tensor_bytes_known and not unknown_types:
                 result["status"] = "static_ok"
                 result["static_valid"] = True

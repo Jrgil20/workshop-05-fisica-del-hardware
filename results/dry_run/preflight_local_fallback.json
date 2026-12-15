@@ -1,0 +1,397 @@
+{
+  "experiment": "EXP-05",
+  "generated_at_utc": "2026-12-15T15:09:50.650Z",
+  "dry_run": true,
+  "would_abort": true,
+  "abort_reasons": [
+    "MemAvailable 9.42 GiB < required 45.00 GiB",
+    "llama-server missing or not executable: /home/jr_g/llama.cpp/build/bin/llama-server",
+    "no configured model is available (all missing or invalid)"
+  ],
+  "checks": {
+    "mem_available_gib": 9.419551849365234,
+    "mem_total_gib": 15.2259521484375,
+    "min_mem_available_gib": 45.0,
+    "mem_ok": false,
+    "safe_peak_ceiling_gib": 60.0,
+    "port": 8105,
+    "host": "127.0.0.1",
+    "port_free": true,
+    "port_validation_ok": true,
+    "llama_server_present": false,
+    "llama_bench_present": false,
+    "llama_bench_deviation": "absent_on_spark_server_primary_path",
+    "llama_cli_present": false,
+    "llama_quantize_present": false,
+    "cuda_lib_present": false,
+    "models_total": 4,
+    "models_available": [],
+    "models_unavailable": [
+      "M1",
+      "M1b",
+      "M2",
+      "M3"
+    ],
+    "gpu_util_pct_preflight": null,
+    "preflight_contended": false,
+    "contention_threshold_pct": 10.0,
+    "load_check_enabled": false,
+    "min_model_bytes": 100000000
+  },
+  "hardware": {
+    "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "machine": "x86_64",
+    "processor": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+    "cpu_count": 8,
+    "python_version": "3.12.3",
+    "mem_total_gib": 15.2259521484375,
+    "mem_available_gib": 9.419551849365234,
+    "mem_used_gib": 5.806400299072266,
+    "gpu": null,
+    "gpu_sample": null,
+    "nvidia_compute_apps": null,
+    "target_gpu": "NVIDIA GB10 Grace Blackwell",
+    "nominal_bandwidth_gbs": 273.0
+  },
+  "llama_cpp": {
+    "bin_dir": "/home/jr_g/llama.cpp/build/bin",
+    "binaries": {
+      "llama_server": {
+        "path": "/home/jr_g/llama.cpp/build/bin/llama-server",
+        "exists": false,
+        "executable": false
+      },
+      "llama_bench": {
+        "path": "/home/jr_g/llama.cpp/build/bin/llama-bench",
+        "exists": false,
+        "executable": false
+      },
+      "llama_cli": {
+        "path": "/home/jr_g/llama.cpp/build/bin/llama-cli",
+        "exists": false,
+        "executable": false
+      },
+      "llama_quantize": {
+        "path": "/home/jr_g/llama.cpp/build/bin/llama-quantize",
+        "exists": false,
+        "executable": false
+      }
+    },
+    "cuda_libs": [],
+    "cuda_lib_present": false,
+    "versions": {},
+    "git": {
+      "available": false,
+      "path": "/home/jr_g/llama.cpp"
+    }
+  },
+  "git": {
+    "head": "6d986a2aa9f25ef808937419e1c9eb766973868b",
+    "returncode": 0,
+    "branch": "main",
+    "dirty": true,
+    "available": true
+  },
+  "software": {
+    "python_executable": "/tmp/opencode/staging-venv/bin/python",
+    "python_version": "3.12.3",
+    "config_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/config/matrix.json"
+  },
+  "models": [
+    {
+      "id": "M1",
+      "label": "Dense Small 4B Q4_K_M",
+      "slot": "M1",
+      "requested_architecture": "dense",
+      "quant": "Q4_K_M",
+      "path": "/home/jr_g/models/qwen3-4b/qwen3-4b-q4_k_m.gguf",
+      "exists": false,
+      "size_bytes": null,
+      "status": "model_unavailable",
+      "available_static": false,
+      "unavailable_reason": "model file not found: /home/jr_g/models/qwen3-4b/qwen3-4b-q4_k_m.gguf",
+      "reason": "model file not found: /home/jr_g/models/qwen3-4b/qwen3-4b-q4_k_m.gguf",
+      "architecture": null,
+      "model_name": null,
+      "expert_count": null,
+      "expert_used_count": null,
+      "parameter_count": null,
+      "total_gb": null,
+      "active_gb": null,
+      "weights": {},
+      "estimated_total_gb": 2.5,
+      "estimated_active_gb": 2.5,
+      "estimated_peak_unified_gb": 9.5,
+      "gguf": {
+        "valid_header": false,
+        "metadata_complete": false,
+        "tensors_complete": false,
+        "header_error": null,
+        "version": null,
+        "tensor_count": null,
+        "tensor_count_read": 0,
+        "required_file_size": null,
+        "data_start": null,
+        "truncated": null,
+        "truncation_detail": null,
+        "static_valid": false,
+        "status": "model_unavailable",
+        "reason": "model file not found: /home/jr_g/models/qwen3-4b/qwen3-4b-q4_k_m.gguf",
+        "weights": {}
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "skipped"
+      }
+    },
+    {
+      "id": "M1b",
+      "label": "Dense 4B Q8_0 Control",
+      "slot": "M1b",
+      "requested_architecture": "dense",
+      "quant": "Q8_0",
+      "path": "/home/jr_g/models/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+      "exists": false,
+      "size_bytes": null,
+      "status": "model_unavailable",
+      "available_static": false,
+      "unavailable_reason": "model file not found: /home/jr_g/models/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+      "reason": "model file not found: /home/jr_g/models/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+      "architecture": null,
+      "model_name": null,
+      "expert_count": null,
+      "expert_used_count": null,
+      "parameter_count": null,
+      "total_gb": null,
+      "active_gb": null,
+      "weights": {},
+      "estimated_total_gb": 4.1,
+      "estimated_active_gb": 4.1,
+      "estimated_peak_unified_gb": 10.8,
+      "gguf": {
+        "valid_header": false,
+        "metadata_complete": false,
+        "tensors_complete": false,
+        "header_error": null,
+        "version": null,
+        "tensor_count": null,
+        "tensor_count_read": 0,
+        "required_file_size": null,
+        "data_start": null,
+        "truncated": null,
+        "truncation_detail": null,
+        "static_valid": false,
+        "status": "model_unavailable",
+        "reason": "model file not found: /home/jr_g/models/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+        "weights": {}
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "skipped"
+      }
+    },
+    {
+      "id": "M2",
+      "label": "Dense Medium 9B Q4_K_M",
+      "slot": "M2",
+      "requested_architecture": "dense",
+      "quant": "Q4_K_M",
+      "path": "/home/jr_g/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf",
+      "exists": false,
+      "size_bytes": null,
+      "status": "model_unavailable",
+      "available_static": false,
+      "unavailable_reason": "model file not found: /home/jr_g/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf",
+      "reason": "model file not found: /home/jr_g/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf",
+      "architecture": null,
+      "model_name": null,
+      "expert_count": null,
+      "expert_used_count": null,
+      "parameter_count": null,
+      "total_gb": null,
+      "active_gb": null,
+      "weights": {},
+      "estimated_total_gb": 5.7,
+      "estimated_active_gb": 5.7,
+      "estimated_peak_unified_gb": 14.5,
+      "gguf": {
+        "valid_header": false,
+        "metadata_complete": false,
+        "tensors_complete": false,
+        "header_error": null,
+        "version": null,
+        "tensor_count": null,
+        "tensor_count_read": 0,
+        "required_file_size": null,
+        "data_start": null,
+        "truncated": null,
+        "truncation_detail": null,
+        "static_valid": false,
+        "status": "model_unavailable",
+        "reason": "model file not found: /home/jr_g/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf",
+        "weights": {}
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "skipped"
+      }
+    },
+    {
+      "id": "M3",
+      "label": "MoE 26B-A4B Q8_0",
+      "slot": "M3",
+      "requested_architecture": "moe",
+      "quant": "Q8_0",
+      "path": "/home/jr_g/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf",
+      "exists": false,
+      "size_bytes": null,
+      "status": "model_unavailable",
+      "available_static": false,
+      "unavailable_reason": "model file not found: /home/jr_g/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf",
+      "reason": "model file not found: /home/jr_g/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf",
+      "architecture": null,
+      "model_name": null,
+      "expert_count": null,
+      "expert_used_count": null,
+      "parameter_count": null,
+      "total_gb": null,
+      "active_gb": null,
+      "weights": {},
+      "estimated_total_gb": 27.5,
+      "estimated_active_gb": 4.3,
+      "estimated_peak_unified_gb": 38.0,
+      "gguf": {
+        "valid_header": false,
+        "metadata_complete": false,
+        "tensors_complete": false,
+        "header_error": null,
+        "version": null,
+        "tensor_count": null,
+        "tensor_count_read": 0,
+        "required_file_size": null,
+        "data_start": null,
+        "truncated": null,
+        "truncation_detail": null,
+        "static_valid": false,
+        "status": "model_unavailable",
+        "reason": "model file not found: /home/jr_g/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf",
+        "weights": {}
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "skipped"
+      }
+    }
+  ],
+  "deviations": [
+    {
+      "id": "DEV-01",
+      "fact": "Verified Spark environment: ~/llama.cpp/build/bin/ contains only llama-server and llama-quantize; llama-bench and llama-cli are absent.",
+      "handling": "01_run_llama_bench.py measures Suite A/B through llama-server /completion response timings (non-streaming, warm-up excluded, unique prompts, --cache-reuse 0 --no-context-shift). llama-bench JSON parsing is implemented and auto-detected if the binary becomes available."
+    },
+    {
+      "id": "DEV-02",
+      "fact": "The 4th cached matrix GGUF (~/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf) is only 394 MB and likely truncated/invalid.",
+      "handling": "00_preflight.py validates GGUF header/metadata/expected tensor-file size and optionally performs a llama-server load/health check; invalid models are recorded as model_unavailable with reason. 01/02 skip unavailable models and continue the remaining matrix; artifacts report the missing model honestly."
+    },
+    {
+      "id": "DEV-03",
+      "fact": "The server must bind strictly to 127.0.0.1:8105 and terminate only its own Popen child.",
+      "handling": "Server runtime validates loopback host and off-limits ports, starts llama-server via Popen with stderr log capture, and stops only its own process (terminate/wait/kill own PID) in finally blocks."
+    },
+    {
+      "id": "DEV-04",
+      "fact": "EXP-05 runs solo; external GPU utilization must be logged at 1 Hz and runs tagged contended=true when external usage >= 10%.",
+      "handling": "03_telemetry_sampler.py logs nvidia-smi device metrics and an external_gpu_util_pct column at 1 Hz (nvidia-smi pmon attribution when available, idle-baseline fallback). 01/02 compute median/max external utilization per cell and set contended flag at threshold 10%."
+    },
+    {
+      "id": "DEVIATION_LLAMA_BENCH_ABSENT",
+      "fact": "llama-bench not found/executable at /home/jr_g/llama.cpp/build/bin/llama-bench",
+      "handling": "Suite A/B measurements use llama-server /completion timings (server primary path); llama-bench JSON parser remains available if binary appears."
+    },
+    {
+      "id": "MODEL_UNAVAILABLE_M1",
+      "fact": "M1 (/home/jr_g/models/qwen3-4b/qwen3-4b-q4_k_m.gguf) is unavailable: model file not found: /home/jr_g/models/qwen3-4b/qwen3-4b-q4_k_m.gguf",
+      "handling": "Recorded as model_unavailable; runners skip this model and continue with remaining models."
+    },
+    {
+      "id": "MODEL_UNAVAILABLE_M1b",
+      "fact": "M1b (/home/jr_g/models/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf) is unavailable: model file not found: /home/jr_g/models/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+      "handling": "Recorded as model_unavailable; runners skip this model and continue with remaining models."
+    },
+    {
+      "id": "MODEL_UNAVAILABLE_M2",
+      "fact": "M2 (/home/jr_g/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf) is unavailable: model file not found: /home/jr_g/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf",
+      "handling": "Recorded as model_unavailable; runners skip this model and continue with remaining models."
+    },
+    {
+      "id": "MODEL_UNAVAILABLE_M3",
+      "fact": "M3 (/home/jr_g/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf) is unavailable: model file not found: /home/jr_g/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf",
+      "handling": "Recorded as model_unavailable; runners skip this model and continue with remaining models."
+    }
+  ],
+  "warnings": [
+    "nvidia-smi unavailable; GPU metrics/contention attribution disabled"
+  ],
+  "errors": [
+    "MemAvailable 9.42 GiB < required 45.00 GiB",
+    "llama-server missing or not executable: /home/jr_g/llama.cpp/build/bin/llama-server",
+    "no configured model is available (all missing or invalid)"
+  ],
+  "summary": {
+    "models_available": [],
+    "models_unavailable": [
+      {
+        "id": "M1",
+        "reason": "model file not found: /home/jr_g/models/qwen3-4b/qwen3-4b-q4_k_m.gguf"
+      },
+      {
+        "id": "M1b",
+        "reason": "model file not found: /home/jr_g/models/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf"
+      },
+      {
+        "id": "M2",
+        "reason": "model file not found: /home/jr_g/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf"
+      },
+      {
+        "id": "M3",
+        "reason": "model file not found: /home/jr_g/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf"
+      }
+    ],
+    "benchmark_plan": [
+      {
+        "model_id": "M1",
+        "status": "model_unavailable",
+        "active_gb": null,
+        "total_gb": null,
+        "reason": "model file not found: /home/jr_g/models/qwen3-4b/qwen3-4b-q4_k_m.gguf"
+      },
+      {
+        "model_id": "M1b",
+        "status": "model_unavailable",
+        "active_gb": null,
+        "total_gb": null,
+        "reason": "model file not found: /home/jr_g/models/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf"
+      },
+      {
+        "model_id": "M2",
+        "status": "model_unavailable",
+        "active_gb": null,
+        "total_gb": null,
+        "reason": "model file not found: /home/jr_g/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf"
+      },
+      {
+        "model_id": "M3",
+        "status": "model_unavailable",
+        "active_gb": null,
+        "total_gb": null,
+        "reason": "model file not found: /home/jr_g/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf"
+      }
+    ]
+  }
+}

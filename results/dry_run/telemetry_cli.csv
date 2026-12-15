@@ -1,0 +1,3 @@
+ts_iso,run_id,mem_available_gib,mem_used_gib,proc_rss_gib,gpu_util_pct,gpu_mem_used_mib,gpu_power_w,external_gpu_util_pct
+2026-12-15T15:09:50.188Z,dry-run-cli,9.4266,5.7993,,,,,
+2026-12-15T15:09:50.439Z,dry-run-cli,9.4240,5.8019,,,,,

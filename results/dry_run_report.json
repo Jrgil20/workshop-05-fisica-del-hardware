@@ -1,0 +1,374 @@
+{
+  "experiment": "EXP-05",
+  "phase": "FASE 1 COLD STAGING \u2014 CPU DRY-RUN (NO SSH, NO MODEL LOADS)",
+  "generated_at_utc": "2026-12-15T15:10:07.881Z",
+  "dry_run": true,
+  "mock": true,
+  "real_benchmark_data": false,
+  "warning": "All benchmark numbers generated in this dry-run come from tests/mock_llama_server.py synthetic timings under results/dry_run/; they are NOT real Spark measurements.",
+  "python": "/tmp/opencode/staging-venv/bin/python",
+  "host": {
+    "platform": "linux"
+  },
+  "unit_tests": {
+    "command": "/tmp/opencode/staging-venv/bin/python -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "tests_run": 23,
+    "failures": 0
+  },
+  "commands": [
+    {
+      "name": "unit_tests",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 1.799,
+      "stdout_tail": "",
+      "stderr_tail": "test_anomaly_top10_exactly_10_and_deterministic (test_exp05.TestCanaryAndAnomalies.test_anomaly_top10_exactly_10_and_deterministic) ... ok\ntest_canary_evaluation (test_exp05.TestCanaryAndAnomalies.test_canary_evaluation) ... ok\ntest_contended_threshold_10pct (test_exp05.TestContention.test_contended_threshold_10pct) ... ok\ntest_pmon_external_parse (test_exp05.TestContention.test_pmon_external_parse) ... ok\ntest_dense_gguf_valid_and_weights (test_exp05.TestGGUF.test_dense_gguf_valid_and_weights) ... ok\ntest_missing_gguf_no_crash (test_exp05.TestGGUF.test_missing_gguf_no_crash) ... ok\ntest_moe_active_weights_from_metadata (test_exp05.TestGGUF.test_moe_active_weights_from_metadata) ... ok\ntest_truncated_gguf_detected_as_model_unavailable (test_exp05.TestGGUF.test_truncated_gguf_detected_as_model_unavailable) ... ok\ntest_bw_efficiency_formula_and_effective_read (test_exp05.TestParsingAndMath.test_bw_efficiency_formula_and_effective_read) ... ok\ntest_llama_bench_json_parser (test_exp05.TestParsingAndMath.test_llama_bench_json_parser) ... ok\ntest_server_log_parser (test_exp05.TestParsingAndMath.test_server_log_parser) ... ok\ntest_timings_parser_derives_rates_and_ttft (test_exp05.TestParsingAndMath.test_timings_parser_derives_rates_and_ttft) ... ok\ntest_timings_parser_invalid_payload_raises (test_exp05.TestParsingAndMath.test_timings_parser_invalid_payload_raises) ... ok\ntest_timings_parser_keeps_explicit_rates_and_optional_cache_n (test_exp05.TestParsingAndMath.test_timings_parser_keeps_explicit_rates_and_optional_cache_n) ... ok\ntest_preflight_dry_run_paths_absent_no_crash (test_exp05.TestPreflightLocalFallback.test_preflight_dry_run_paths_absent_no_crash) ... ok\ntest_prompt_tokenize_calibration (test_exp05.TestPrompts.test_prompt_tokenize_calibration) ... ok\ntest_prompt_uniqueness_zero_ngram_overlap (test_exp05.TestPrompts.test_prompt_uniqueness_zero_ngram_overlap) ... ok\ntest_cleanup_in_finally_on_exception (test_exp05.TestServerRuntimeAndCleanup.test_cleanup_in_finally_on_exception) ... ok\ntest_command_flags_and_port_guards (test_exp05.TestServerRuntimeAndCleanup.test_command_flags_and_port_guards) ... ok\ntest_measurement_cell_mock_end_to_end (test_exp05.TestServerRuntimeAndCleanup.test_measurement_cell_mock_end_to_end) ... ok\ntest_mock_server_start_measure_logs_stop_and_bystander_alive (test_exp05.TestServerRuntimeAndCleanup.test_mock_server_start_measure_logs_stop_and_bystander_alive) ... ok\ntest_port_busy_refuses_without_killing_external_listener (test_exp05.TestServerRuntimeAndCleanup.test_port_busy_refuses_without_killing_external_listener) ... ok\ntest_telemetry_sampler_csv_schema (test_exp05.TestTelemetry.test_telemetry_sampler_csv_schema) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 1.537s\n\nOK\n"
+    },
+    {
+      "name": "telemetry_cli",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/03_telemetry_sampler.py",
+        "--out",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/telemetry_cli.csv",
+        "--run-id",
+        "dry-run-cli",
+        "--duration",
+        "0.25",
+        "--no-gpu"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/03_telemetry_sampler.py --out /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/telemetry_cli.csv --run-id dry-run-cli --duration 0.25 --no-gpu",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 0.449,
+      "stdout_tail": "telemetry written: /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/telemetry_cli.csv rows=2 finished_at=2026-12-15T15:09:50.439Z\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "preflight_local_fallback",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/00_preflight.py",
+        "--config",
+        "config/matrix.json",
+        "--out",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/preflight_local_fallback.json",
+        "--artifacts-dir",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/preflight_artifacts",
+        "--dry-run"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/00_preflight.py --config config/matrix.json --out /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/preflight_local_fallback.json --artifacts-dir /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/preflight_artifacts --dry-run",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 0.224,
+      "stdout_tail": "Preflight report written: /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/preflight_local_fallback.json\n  mem_ok=False (available=9.419551849365234 GiB, required>=45.0 GiB)\n  port=127.0.0.1:8105 free=True\n  llama-server=False llama-bench=False\n  models_available=[]\n  models_unavailable=['M1', 'M1b', 'M2', 'M3']\n  would_abort=True dry_run=True\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "preflight_mock_dry_run",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/00_preflight.py",
+        "--config",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+        "--out",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/env_snapshot.json",
+        "--artifacts-dir",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts",
+        "--dry-run"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/00_preflight.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json --out /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/env_snapshot.json --artifacts-dir /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts --dry-run",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 0.35,
+      "stdout_tail": "Preflight report written: /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/env_snapshot.json\n  mem_ok=True (available=9.437503814697266 GiB, required>=0.05 GiB)\n  port=127.0.0.1:60075 free=True\n  llama-server=True llama-bench=False\n  models_available=['M1', 'M1b', 'M2', 'M3']\n  models_unavailable=['M4']\n  would_abort=False dry_run=True\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "mock_suite_ab_01",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/01_run_llama_bench.py",
+        "--config",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+        "--artifacts-dir",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/01_run_llama_bench.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json --artifacts-dir /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 9.432,
+      "stdout_tail": "Backend: llama-server (/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin/llama-server) [primary; llama-bench available=False]\n[ok] M1 A1-1k: 3 repeats\n[ok] M1 A1-8k: 3 repeats\n[ok] M1 A1-32k: 3 repeats\n[ok] M1 B1-32k-q8: 3 repeats\n[ok] M1b A2-1k: 3 repeats\n[ok] M1b A2-8k: 3 repeats\n[ok] M1b A2-32k: 3 repeats\n[ok] M1b B2-32k-q8: 3 repeats\n[ok] M2 A3-1k: 3 repeats\n[ok] M2 A3-8k: 3 repeats\n[ok] M2 A3-32k: 3 repeats\n[ok] M2 B3-32k-q8: 3 repeats\n[ok] M3 A4-1k: 3 repeats\n[ok] M3 A4-8k: 3 repeats\n[ok] M3 A4-32k: 3 repeats\n[ok] M3 B4-32k-q8: 3 repeats\n[skip] M4: model_unavailable (truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046))\nDone backend=llama-server ok_cells=16 failed_cells=0 models_available=['M1', 'M1b', 'M2', 'M3'] models_unavailable=['M4'] elapsed=9.251s\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "mock_suite_c_02",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/02_run_server_ttft.py",
+        "--config",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+        "--artifacts-dir",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts",
+        "--port",
+        "60075"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_run_server_ttft.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json --artifacts-dir /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts --port 60075",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 3.133,
+      "stdout_tail": "[canary-ok] M1 FP16: pass=True cache_n=0\n[canary-ok] M1 Q8_0: pass=True cache_n=0\n[canary-ok] M1b FP16: pass=True cache_n=0\n[canary-ok] M1b Q8_0: pass=True cache_n=0\n[canary-ok] M2 FP16: pass=True cache_n=0\n[canary-ok] M2 Q8_0: pass=True cache_n=0\n[canary-ok] M3 FP16: pass=True cache_n=0\n[canary-ok] M3 Q8_0: pass=True cache_n=0\n[canary-skip] M4: truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)\n[prefix-trap] ok run_id=C2-prefix-trap\nDone suite=all canary_ok=8 canary_skipped=1 prefix_trap=[{'status': 'ok', 'run_id': 'C2-prefix-trap', 'records': 4}] elapsed=2.971s\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "mock_aggregate_04",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/04_aggregate_and_audit.py",
+        "--config",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+        "--artifacts",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/04_aggregate_and_audit.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json --artifacts /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 0.153,
+      "stdout_tail": "metrics written: /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/metrics.json\nanomalies written: /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/anomalies_top10.json (count=10)\naudit_checks={'warmup_excluded': True, 'prompt_uniqueness_verified': True, 'gpu_offload_100pct': True, 'moe_active_gb_used': True, 'context_size_verified': True, 'canary_no_repetition_loop': True, 'server_lifecycle_clean': True}\nmodels: M1=available(4 cells), M1b=available(4 cells), M2=available(4 cells), M3=available(4 cells), M4=model_unavailable(0 cells)\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "mock_aggregate_04_determinism",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/04_aggregate_and_audit.py",
+        "--config",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+        "--artifacts",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts",
+        "--out-metrics",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/metrics_second.json",
+        "--out-anomalies",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/anomalies_second.json"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/04_aggregate_and_audit.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json --artifacts /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts --out-metrics /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/metrics_second.json --out-anomalies /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/anomalies_second.json",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 0.156,
+      "stdout_tail": "metrics written: /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/metrics_second.json\nanomalies written: /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/anomalies_second.json (count=10)\naudit_checks={'warmup_excluded': True, 'prompt_uniqueness_verified': True, 'gpu_offload_100pct': True, 'moe_active_gb_used': True, 'context_size_verified': True, 'canary_no_repetition_loop': True, 'server_lifecycle_clean': True}\nmodels: M1=available(4 cells), M1b=available(4 cells), M2=available(4 cells), M3=available(4 cells), M4=model_unavailable(0 cells)\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "mock_plot_05",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/05_plot_results.py",
+        "--metrics",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/metrics.json",
+        "--out",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures",
+        "--formats",
+        "png,svg"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/05_plot_results.py --metrics /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/metrics.json --out /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures --formats png,svg",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 3.636,
+      "stdout_tail": "Figures written: 10 files in /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/prefill_vs_decode.png\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/prefill_vs_decode.svg\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/kv_cache_scaling.png\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/kv_cache_scaling.svg\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/bw_efficiency_dense_vs_moe.png\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/bw_efficiency_dense_vs_moe.svg\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/kv_quantization_q8_vs_fp16.png\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/kv_quantization_q8_vs_fp16.svg\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/ttft_scaling.png\n  /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/ttft_scaling.svg\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "mock_llama_bench_fallback",
+      "dry_run": true,
+      "mock": true,
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda",
+      "argv": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/01_run_llama_bench.py",
+        "--config",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+        "--artifacts-dir",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/bench_artifacts",
+        "--llama-bin-dir",
+        "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bench_bin",
+        "--backend",
+        "llama-bench",
+        "--suite",
+        "all",
+        "--models",
+        "M1"
+      ],
+      "command": "/tmp/opencode/staging-venv/bin/python src/01_run_llama_bench.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json --artifacts-dir /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/bench_artifacts --llama-bin-dir /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bench_bin --backend llama-bench --suite all --models M1",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_s": 0.247,
+      "stdout_tail": "Backend: llama-bench (/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bench_bin/llama-bench)\nDone backend=llama-bench ok_cells=7 failed_cells=0 models_available=['M1'] models_unavailable=[] elapsed=0.113s\n",
+      "stderr_tail": ""
+    }
+  ],
+  "checks": [
+    {
+      "id": "unit_tests",
+      "status": "pass",
+      "mode": "dry_run_unit_test",
+      "evidence": "Ran 23 unit tests, exit_code=0, no failures/errors (dry_run mock tests)"
+    },
+    {
+      "id": "telemetry_1hz_cli",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "columns=['ts_iso', 'run_id', 'mem_available_gib', 'mem_used_gib', 'proc_rss_gib', 'gpu_util_pct', 'gpu_mem_used_mib', 'gpu_power_w', 'external_gpu_util_pct'], rows=2"
+    },
+    {
+      "id": "preflight_local_fallback_paths_absent",
+      "status": "pass",
+      "mode": "dry_run_real_config_local_fallback",
+      "evidence": "config/matrix.json on laptop CPU: 4/4 models model_unavailable 'not found', llama_server_present=false, would_abort=true, exit_code=0 (no crash, no model load)"
+    },
+    {
+      "id": "preflight_mock_model_unavailable",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "available=['M1', 'M1b', 'M2', 'M3'], unavailable=['M4'] (M4 reason=truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046))"
+    },
+    {
+      "id": "mock_suite_a_b_measurements",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "backend=llama-server (bench absent), models_available=['M1', 'M1b', 'M2', 'M3'], cells_ok=16, measurements=48, warmup_records=16, schema_missing=0"
+    },
+    {
+      "id": "model_unavailable_skipped_and_continued",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "model_unavailable=[('M4', 'truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046')]; run continued with 4 available models"
+    },
+    {
+      "id": "prompt_uniqueness_0pct_ngram_overlap",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "48 measurement runs: unique hashes, max overlap 0.0%, cache_n=0 across repeats"
+    },
+    {
+      "id": "safe_server_cleanup_after_01",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "port 60075 free after 16 server launches; no leftover mock llama-server processes"
+    },
+    {
+      "id": "canary_outputs_jsonl",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "canary_records=8 (4 models x FP16/Q8_0), passed=8, skipped=1 (M4 unavailable); outputs contain full text + timings schema"
+    },
+    {
+      "id": "prefix_trap_and_ttft_summary",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "prefix_trap calls=[('unique_cold', 0), ('identical_cold', 0), ('identical_cache_warmup', 0), ('identical_cache_hit_probe', 8000)]; ttft_summary cells=16, measurements=48"
+    },
+    {
+      "id": "safe_server_cleanup_after_02",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "port 60075 free after canary/prefix-trap launches; no leftover mock llama-server processes"
+    },
+    {
+      "id": "aggregate_metrics_schema_and_audit",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "cells=20 (ok=16, M4 model_unavailable=4), audit_checks={'warmup_excluded': True, 'prompt_uniqueness_verified': True, 'gpu_offload_100pct': True, 'moe_active_gb_used': True}, M3 MoE active_gb=9e-06 < total_gb=2.2e-05 (source=gguf_tensor_bytes_with_expert_used_ratio)"
+    },
+    {
+      "id": "bw_efficiency_formula",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "recomputed BW_eff = decode_tok_s*active_gb/273*100 matches metrics.json within 0.01 for all 16 ok cells"
+    },
+    {
+      "id": "anomaly_top10_exactly_10_deterministic",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "anomalies_top10.json length=10; second run identical=True; categories=['canary_deviation', 'high_variance', 'low_bw_efficiency', 'model_unavailable', 'prefix_trap_inflation', 'ttft_outlier']"
+    },
+    {
+      "id": "jsonl_csv_schemas",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "telemetry_1hz.csv columns=['ts_iso', 'run_id', 'mem_available_gib', 'mem_used_gib', 'proc_rss_gib', 'gpu_util_pct', 'gpu_mem_used_mib', 'gpu_power_w', 'external_gpu_util_pct'], rows=138; raw_server_runs.jsonl measurement schema 15 required fields present; canary_outputs.jsonl 8 records"
+    },
+    {
+      "id": "figures_generated",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "5 PNG + 5 SVG generated under results/dry_run/mock/figures/ (sizes=[74758, 83481, 100473, 79891, 109469])"
+    },
+    {
+      "id": "llama_bench_json_parser_fallback",
+      "status": "pass",
+      "mode": "dry_run_mock",
+      "evidence": "mock llama-bench CLI produced 7 parsed records (kinds=['decode', 'prefill'], suites=['A', 'B'])"
+    }
+  ],
+  "summary": {
+    "commands_run": 10,
+    "commands_failed": 0,
+    "checks_total": 17,
+    "checks_passed": 17,
+    "checks_failed": 0
+  },
+  "artifacts": {
+    "dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run",
+    "preflight_local_fallback": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/preflight_local_fallback.json",
+    "mock_config": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+    "mock_metrics": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/metrics.json",
+    "mock_anomalies": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/anomalies_top10.json",
+    "mock_canary": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/canary_outputs.jsonl",
+    "mock_telemetry": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/telemetry_1hz.csv",
+    "mock_figures": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures"
+  },
+  "spark_deviations_documented": [
+    "llama-bench and llama-cli absent on Spark -> 01 measures Suite A/B via llama-server /completion timings; llama-bench JSON parser/backend retained",
+    "4th GGUF (~394 MB) suspect/truncated -> preflight static GGUF header/extent + optional load check; model_unavailable recorded and skipped without crashing",
+    "llama-server bound strictly 127.0.0.1:8105, -np 1 -ngl 99 -fa 1 --cache-reuse 0 --no-context-shift, context -c 33280 for 32k; own-PID terminate/wait/kill cleanup in finally",
+    "1 Hz nvidia-smi telemetry with external_gpu_util_pct column (pmon/idle-baseline) and contended=true threshold >=10%"
+  ]
+}

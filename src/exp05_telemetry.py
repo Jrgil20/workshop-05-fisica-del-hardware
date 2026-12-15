@@ -200,7 +200,8 @@ def query_nvidia_pmon_external(own_pids: set[int] | None = None,
                                timeout: float = 2.0) -> float | None:
     if shutil.which("nvidia-smi") is None:
         return None
-    cmd = ["nvidia-smi", "pmon", "-c", "1", "-s", "um"]
+    # Default pmon columns include gpu, pid, type, sm%, mem% (widest compatibility).
+    cmd = ["nvidia-smi", "pmon", "-c", "1"]
     proc = _run_short(cmd, timeout=timeout)
     if proc is None or proc.returncode != 0:
         return None

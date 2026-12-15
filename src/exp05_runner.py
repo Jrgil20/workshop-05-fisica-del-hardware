@@ -540,15 +540,35 @@ def run_measurement_cell(
             gpu_after = query_nvidia_smi()
             if base_mem_gb is None:
                 base_mem_gb = cell_base_rss_gb
-            delta_kv_gb = None
+            delta_kv_proc_gb = None
             if base_mem_gb is not None and peak_mem_gb is not None:
-                delta_kv_gb = max(0.0, float(peak_mem_gb) - float(base_mem_gb))
+                delta_kv_proc_gb = max(0.0, float(peak_mem_gb) - float(base_mem_gb))
+            gpu_mem_before_gb = None
+            gpu_mem_after_gb = None
             gpu_mem_delta_gb = None
             if gpu_before and gpu_after:
                 gb0 = gpu_before.get("gpu_mem_used_mib")
                 gb1 = gpu_after.get("gpu_mem_used_mib")
+                if gb0 is not None:
+                    gpu_mem_before_gb = float(gb0) / 1024.0
+                if gb1 is not None:
+                    gpu_mem_after_gb = float(gb1) / 1024.0
                 if gb0 is not None and gb1 is not None:
                     gpu_mem_delta_gb = max(0.0, (float(gb1) - float(gb0)) / 1024.0)
+            # Prefer process RSS delta; on unified-memory Spark GPU allocations may
+            # not lift RSS, so fall back to net nvidia-smi memory delta when positive.
+            if delta_kv_proc_gb is not None and delta_kv_proc_gb > 0:
+                delta_kv_gb = delta_kv_proc_gb
+                delta_kv_source = "proc_rss_delta"
+            elif gpu_mem_delta_gb is not None and gpu_mem_delta_gb > 0:
+                delta_kv_gb = gpu_mem_delta_gb
+                delta_kv_source = "gpu_mem_delta"
+            elif delta_kv_proc_gb is not None:
+                delta_kv_gb = delta_kv_proc_gb
+                delta_kv_source = "proc_rss_delta_zero_or_none"
+            else:
+                delta_kv_gb = None
+                delta_kv_source = "unavailable"
             contention = contention_for_run(telemetry, cell_id, baseline_vals, threshold)
             if telemetry is not None:
                 try:
@@ -602,6 +622,10 @@ def run_measurement_cell(
                 "base_mem_gb": base_mem_gb,
                 "peak_mem_gb": peak_mem_gb,
                 "delta_kv_gb": delta_kv_gb,
+                "delta_kv_gb_source": delta_kv_source,
+                "delta_kv_proc_rss_gb": delta_kv_proc_gb,
+                "gpu_mem_before_gb": gpu_mem_before_gb,
+                "gpu_mem_after_gb": gpu_mem_after_gb,
                 "system_mem_before_gb": mem_before.get("mem_used_gib") * 1.073741824 if mem_before.get("mem_used_gib") is not None else None,
                 "system_mem_after_gb": mem_after.get("mem_used_gib") * 1.073741824 if mem_after.get("mem_used_gib") is not None else None,
                 "gpu_mem_delta_gb": gpu_mem_delta_gb,

@@ -1,0 +1,49 @@
+{
+  "backend": "llama-server",
+  "models_available": [
+    "M1",
+    "M1b",
+    "M2",
+    "M3"
+  ],
+  "models_unavailable": [
+    {
+      "id": "M4",
+      "reason": "truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)"
+    }
+  ],
+  "cells_ok": [
+    "A1-1k",
+    "A1-8k",
+    "A1-32k",
+    "B1-32k-q8",
+    "A2-1k",
+    "A2-8k",
+    "A2-32k",
+    "B2-32k-q8",
+    "A3-1k",
+    "A3-8k",
+    "A3-32k",
+    "B3-32k-q8",
+    "A4-1k",
+    "A4-8k",
+    "A4-32k",
+    "B4-32k-q8"
+  ],
+  "cells_failed": [],
+  "cells_skipped": [],
+  "elapsed_s": 9.251,
+  "finished_at_utc": "2026-12-15T15:10:00.458Z",
+  "config_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+  "artifacts_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts",
+  "selected_models": [
+    "M1",
+    "M1b",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "suite": "all",
+  "port": 60075,
+  "llama_bench_available": false
+}

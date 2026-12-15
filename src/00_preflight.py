@@ -259,7 +259,8 @@ def main(argv: list[str] | None = None) -> int:
         (not args.skip_load_check) and (not args.dry_run) and server_present and port_free
     )
     server_logs_dir = artifacts_dir / "server_logs"
-    server_logs_dir.mkdir(parents=True, exist_ok=True)
+    if load_check_enabled or not args.dry_run:
+        server_logs_dir.mkdir(parents=True, exist_ok=True)
     model_reports: list[dict[str, Any]] = []
     loaded_ok = 0
     for model_cfg in config.get("models", []):

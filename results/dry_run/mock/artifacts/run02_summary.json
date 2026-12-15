@@ -1,0 +1,75 @@
+{
+  "backend": "llama-server",
+  "suite": "all",
+  "canary_ran": [
+    {
+      "run_id": "C1-canary-M1-FP16",
+      "model_id": "M1",
+      "kv_precision": "FP16",
+      "canary_pass": true
+    },
+    {
+      "run_id": "C1-canary-M1-Q8_0",
+      "model_id": "M1",
+      "kv_precision": "Q8_0",
+      "canary_pass": true
+    },
+    {
+      "run_id": "C1-canary-M1b-FP16",
+      "model_id": "M1b",
+      "kv_precision": "FP16",
+      "canary_pass": true
+    },
+    {
+      "run_id": "C1-canary-M1b-Q8_0",
+      "model_id": "M1b",
+      "kv_precision": "Q8_0",
+      "canary_pass": true
+    },
+    {
+      "run_id": "C1-canary-M2-FP16",
+      "model_id": "M2",
+      "kv_precision": "FP16",
+      "canary_pass": true
+    },
+    {
+      "run_id": "C1-canary-M2-Q8_0",
+      "model_id": "M2",
+      "kv_precision": "Q8_0",
+      "canary_pass": true
+    },
+    {
+      "run_id": "C1-canary-M3-FP16",
+      "model_id": "M3",
+      "kv_precision": "FP16",
+      "canary_pass": true
+    },
+    {
+      "run_id": "C1-canary-M3-Q8_0",
+      "model_id": "M3",
+      "kv_precision": "Q8_0",
+      "canary_pass": true
+    }
+  ],
+  "canary_skipped": [
+    {
+      "model_id": "M4",
+      "reason": "truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)"
+    }
+  ],
+  "prefix_trap": [
+    {
+      "status": "ok",
+      "run_id": "C2-prefix-trap",
+      "records": 4
+    }
+  ],
+  "models_unavailable": [
+    "M4"
+  ],
+  "elapsed_s": 2.971,
+  "finished_at_utc": "2026-12-15T15:10:03.619Z",
+  "config_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json",
+  "port": 60075,
+  "artifacts_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts"
+}

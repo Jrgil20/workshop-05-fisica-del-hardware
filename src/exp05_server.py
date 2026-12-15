@@ -6,7 +6,7 @@ Spark deviations handled here:
   * Server must bind 127.0.0.1:8105, use -np 1 -ngl 99 -fa 1, --cache-reuse 0,
     --no-context-shift, per-slot context >= context tokens + margin.
   * Only our own Popen child is terminated (terminate/wait/kill own PID); no
-    pkill/fuser/kill of external processes.
+    global process-kill commands or signals to external processes.
 """
 from __future__ import annotations
 

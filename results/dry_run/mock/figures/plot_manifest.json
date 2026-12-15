@@ -1,0 +1,20 @@
+{
+  "metrics": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/artifacts/metrics.json",
+  "out_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures",
+  "formats": [
+    "png",
+    "svg"
+  ],
+  "figures": [
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/prefill_vs_decode.png",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/prefill_vs_decode.svg",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/kv_cache_scaling.png",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/kv_cache_scaling.svg",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/bw_efficiency_dense_vs_moe.png",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/bw_efficiency_dense_vs_moe.svg",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/kv_quantization_q8_vs_fp16.png",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/kv_quantization_q8_vs_fp16.svg",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/ttft_scaling.png",
+    "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/figures/ttft_scaling.svg"
+  ]
+}

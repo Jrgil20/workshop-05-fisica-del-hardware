@@ -1,0 +1,5 @@
+llama_model_loader: loaded meta data from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m1b_dense.gguf
+load_tensors: offloaded 33/33 layers to GPU
+llama_context: n_ctx = 9280, n_batch = 2048, n_ubatch = 512
+server_context: n_ctx_per_slot = 9280
+main: server is listening on http://127.0.0.1:60075

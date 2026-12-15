@@ -1,0 +1,199 @@
+{
+  "experiment": "EXP-05",
+  "title": "Hardware Physics: Prefill vs. Decode, KV-Cache and Dense vs. MoE",
+  "version": "1.0.0",
+  "seed": 42,
+  "ports": {
+    "server_host": "127.0.0.1",
+    "server_port": 60075,
+    "offlimits_ports": [
+      8080,
+      8084,
+      8085,
+      8086,
+      8090
+    ],
+    "approved_range": [
+      8100,
+      8199
+    ]
+  },
+  "paths": {
+    "llama_cpp_bin_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin",
+    "artifacts_dir": "artifacts"
+  },
+  "hardware": {
+    "target_host": "dgx-spark",
+    "gpu": "NVIDIA GB10 Grace Blackwell",
+    "nominal_bandwidth_gbs": 273.0,
+    "min_mem_available_gib": 0.05,
+    "safe_peak_ceiling_gib": 60.0,
+    "model_headroom_gib": 0.01,
+    "contention_threshold_pct": 10.0,
+    "min_model_bytes": 64
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8105,
+    "np": 1,
+    "ngl": 99,
+    "flash_attention": 1,
+    "cache_reuse": 0,
+    "no_context_shift": true,
+    "server_context_overhead_tokens": 1280,
+    "startup_timeout_s": 600,
+    "load_check_timeout_s": 180,
+    "request_timeout_s": 1800,
+    "terminate_timeout_s": 15,
+    "health_path": "/health",
+    "completion_path": "/completion",
+    "tokenize_path": "/tokenize",
+    "kv_precision_flags": {
+      "FP16": {
+        "ctk": "f16",
+        "ctv": "f16"
+      },
+      "Q8_0": {
+        "ctk": "q8_0",
+        "ctv": "q8_0"
+      }
+    }
+  },
+  "measurement": {
+    "contexts": [
+      1000,
+      8000,
+      32000
+    ],
+    "suite_a_kv_precision": "FP16",
+    "suite_b_context": 32000,
+    "suite_b_kv_precision": "Q8_0",
+    "n_predict": 256,
+    "repeats": 3,
+    "warmup": {
+      "prompt_tokens": 100,
+      "n_predict": 50,
+      "excluded": true
+    },
+    "generation": {
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "seed": 42
+    },
+    "prompt_ngram_n": 5,
+    "prompt_max_tokenize_attempts": 4,
+    "telemetry_interval_s": 1.0
+  },
+  "prompts": {
+    "generator": "synthetic_high_entropy_words_v1",
+    "vocab_size": 4096,
+    "word_length": 8,
+    "word_alphabet": "abcdefghijklmnopqrstuvwxyz",
+    "canary": {
+      "id": "C1-canary",
+      "context_tokens": 32000,
+      "n_predict": 256,
+      "expected_answer": "399",
+      "expected_format_token": "canary_ok",
+      "prompt": "You are a deterministic verification assistant. Solve the problem step by step. Problem: A warehouse has 7 shelves. Each shelf holds 12 boxes. Each box contains 5 components. 3 components from every shelf are defective. How many non-defective components remain in total? Show brief reasoning, then end with a single JSON object on the last line with keys \"answer\" (integer) and \"format\" (the string \"canary_ok\")."
+    },
+    "prefix_trap": {
+      "id": "C2-prefix-trap",
+      "model_id": "M1",
+      "context_tokens": 8000,
+      "kv_precision": "FP16",
+      "n_predict": 256,
+      "fluctuation_prompt_seed": "C2-prefix-trap-unique"
+    }
+  },
+  "models": [
+    {
+      "id": "M1",
+      "label": "Mock Dense Small 4B Q4",
+      "slot": "M1",
+      "architecture": "dense",
+      "quant": "Q4_K_M",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m1_dense.gguf",
+      "run_prefix": "A1",
+      "suite_b_prefix": "B1",
+      "estimated_total_gb": 1e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.001
+    },
+    {
+      "id": "M1b",
+      "label": "Mock Dense 4B Q8 Control",
+      "slot": "M1b",
+      "architecture": "dense",
+      "quant": "Q8_0",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m1b_dense.gguf",
+      "run_prefix": "A2",
+      "suite_b_prefix": "B2",
+      "estimated_total_gb": 1e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.001
+    },
+    {
+      "id": "M2",
+      "label": "Mock Dense Medium 9B Q4",
+      "slot": "M2",
+      "architecture": "dense",
+      "quant": "Q4_K_M",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m2_dense.gguf",
+      "run_prefix": "A3",
+      "suite_b_prefix": "B3",
+      "estimated_total_gb": 1e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.001
+    },
+    {
+      "id": "M3",
+      "label": "Mock MoE 26B-A4B Q8",
+      "slot": "M3",
+      "architecture": "moe",
+      "quant": "Q8_0",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m3_moe.gguf",
+      "run_prefix": "A4",
+      "suite_b_prefix": "B4",
+      "estimated_total_gb": 2e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.002
+    },
+    {
+      "id": "M4",
+      "label": "Mock Truncated MoE (394 bytes)",
+      "slot": "M4",
+      "architecture": "moe",
+      "quant": "Q8_0",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m4_truncated_394bytes.gguf",
+      "run_prefix": "A5",
+      "suite_b_prefix": "B5",
+      "estimated_total_gb": 2e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.002
+    }
+  ],
+  "deviations": [
+    {
+      "id": "DEV-01",
+      "fact": "Verified Spark environment: ~/llama.cpp/build/bin/ contains only llama-server and llama-quantize; llama-bench and llama-cli are absent.",
+      "handling": "01_run_llama_bench.py measures Suite A/B through llama-server /completion response timings (non-streaming, warm-up excluded, unique prompts, --cache-reuse 0 --no-context-shift). llama-bench JSON parsing is implemented and auto-detected if the binary becomes available."
+    },
+    {
+      "id": "DEV-02",
+      "fact": "The 4th cached matrix GGUF (~/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf) is only 394 MB and likely truncated/invalid.",
+      "handling": "00_preflight.py validates GGUF header/metadata/expected tensor-file size and optionally performs a llama-server load/health check; invalid models are recorded as model_unavailable with reason. 01/02 skip unavailable models and continue the remaining matrix; artifacts report the missing model honestly."
+    },
+    {
+      "id": "DEV-03",
+      "fact": "The server must bind strictly to 127.0.0.1:8105 and terminate only its own Popen child.",
+      "handling": "Server runtime validates loopback host and off-limits ports, starts llama-server via Popen with stderr log capture, and stops only its own process (terminate/wait/kill own PID) in finally blocks."
+    },
+    {
+      "id": "DEV-04",
+      "fact": "EXP-05 runs solo; external GPU utilization must be logged at 1 Hz and runs tagged contended=true when external usage >= 10%.",
+      "handling": "03_telemetry_sampler.py logs nvidia-smi device metrics and an external_gpu_util_pct column at 1 Hz (nvidia-smi pmon attribution when available, idle-baseline fallback). 01/02 compute median/max external utilization per cell and set contended flag at threshold 10%."
+    }
+  ]
+}

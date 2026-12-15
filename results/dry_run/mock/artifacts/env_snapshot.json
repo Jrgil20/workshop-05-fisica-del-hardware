@@ -1,0 +1,539 @@
+{
+  "experiment": "EXP-05",
+  "generated_at_utc": "2026-12-15T15:09:50.873Z",
+  "dry_run": true,
+  "would_abort": false,
+  "abort_reasons": [],
+  "checks": {
+    "mem_available_gib": 9.437503814697266,
+    "mem_total_gib": 15.2259521484375,
+    "min_mem_available_gib": 0.05,
+    "mem_ok": true,
+    "safe_peak_ceiling_gib": 60.0,
+    "port": 60075,
+    "host": "127.0.0.1",
+    "port_free": true,
+    "port_validation_ok": true,
+    "llama_server_present": true,
+    "llama_bench_present": false,
+    "llama_bench_deviation": "absent_on_spark_server_primary_path",
+    "llama_cli_present": false,
+    "llama_quantize_present": false,
+    "cuda_lib_present": false,
+    "models_total": 5,
+    "models_available": [
+      "M1",
+      "M1b",
+      "M2",
+      "M3"
+    ],
+    "models_unavailable": [
+      "M4"
+    ],
+    "gpu_util_pct_preflight": null,
+    "preflight_contended": false,
+    "contention_threshold_pct": 10.0,
+    "load_check_enabled": false,
+    "min_model_bytes": 64
+  },
+  "hardware": {
+    "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "machine": "x86_64",
+    "processor": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+    "cpu_count": 8,
+    "python_version": "3.12.3",
+    "mem_total_gib": 15.2259521484375,
+    "mem_available_gib": 9.437503814697266,
+    "mem_used_gib": 5.788448333740234,
+    "gpu": null,
+    "gpu_sample": null,
+    "nvidia_compute_apps": null,
+    "target_gpu": "NVIDIA GB10 Grace Blackwell",
+    "nominal_bandwidth_gbs": 273.0
+  },
+  "llama_cpp": {
+    "bin_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin",
+    "binaries": {
+      "llama_server": {
+        "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin/llama-server",
+        "exists": true,
+        "executable": true
+      },
+      "llama_bench": {
+        "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin/llama-bench",
+        "exists": false,
+        "executable": false
+      },
+      "llama_cli": {
+        "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin/llama-cli",
+        "exists": false,
+        "executable": false
+      },
+      "llama_quantize": {
+        "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin/llama-quantize",
+        "exists": false,
+        "executable": false
+      }
+    },
+    "cuda_libs": [],
+    "cuda_lib_present": false,
+    "versions": {
+      "llama_server_version": {
+        "cmd": [
+          "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin/llama-server",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "mock-llama-server-exp05-0.0",
+        "stderr": ""
+      }
+    },
+    "git": {
+      "available": false,
+      "path": "/home/jr_g/llama.cpp"
+    }
+  },
+  "git": {
+    "head": "6d986a2aa9f25ef808937419e1c9eb766973868b",
+    "returncode": 0,
+    "branch": "main",
+    "dirty": true,
+    "available": true
+  },
+  "software": {
+    "python_executable": "/tmp/opencode/staging-venv/bin/python",
+    "python_version": "3.12.3",
+    "config_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/matrix_mock.json"
+  },
+  "models": [
+    {
+      "id": "M1",
+      "label": "Mock Dense Small 4B Q4",
+      "slot": "M1",
+      "requested_architecture": "dense",
+      "quant": "Q4_K_M",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m1_dense.gguf",
+      "exists": true,
+      "size_bytes": 17696,
+      "status": "available",
+      "available_static": true,
+      "unavailable_reason": null,
+      "reason": null,
+      "architecture": "mockdense",
+      "model_name": "mock-dense-4b",
+      "expert_count": null,
+      "expert_used_count": null,
+      "parameter_count": null,
+      "total_gb": 1.7696e-05,
+      "active_gb": 1.7696e-05,
+      "weights": {
+        "model_type": "dense",
+        "total_bytes": 17696,
+        "active_bytes": 17696,
+        "total_gb": 1.7696e-05,
+        "active_gb": 1.7696e-05,
+        "active_fraction": 1.0,
+        "active_source": "file_size_dense",
+        "expert_count": null,
+        "expert_used_count": null
+      },
+      "estimated_total_gb": 1e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.001,
+      "gguf": {
+        "valid_header": true,
+        "metadata_complete": true,
+        "tensors_complete": true,
+        "header_error": null,
+        "version": 3,
+        "tensor_count": 2,
+        "tensor_count_read": 2,
+        "required_file_size": 17696,
+        "data_start": 288,
+        "truncated": false,
+        "truncation_detail": null,
+        "static_valid": true,
+        "status": "static_ok",
+        "reason": null,
+        "weights": {
+          "model_type": "dense",
+          "total_bytes": 17696,
+          "active_bytes": 17696,
+          "total_gb": 1.7696e-05,
+          "active_gb": 1.7696e-05,
+          "active_fraction": 1.0,
+          "active_source": "file_size_dense",
+          "expert_count": null,
+          "expert_used_count": null
+        }
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "dry_run"
+      }
+    },
+    {
+      "id": "M1b",
+      "label": "Mock Dense 4B Q8 Control",
+      "slot": "M1b",
+      "requested_architecture": "dense",
+      "quant": "Q8_0",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m1b_dense.gguf",
+      "exists": true,
+      "size_bytes": 19872,
+      "status": "available",
+      "available_static": true,
+      "unavailable_reason": null,
+      "reason": null,
+      "architecture": "mockdense",
+      "model_name": "mock-dense-4b-q8",
+      "expert_count": null,
+      "expert_used_count": null,
+      "parameter_count": null,
+      "total_gb": 1.9872e-05,
+      "active_gb": 1.9872e-05,
+      "weights": {
+        "model_type": "dense",
+        "total_bytes": 19872,
+        "active_bytes": 19872,
+        "total_gb": 1.9872e-05,
+        "active_gb": 1.9872e-05,
+        "active_fraction": 1.0,
+        "active_source": "file_size_dense",
+        "expert_count": null,
+        "expert_used_count": null
+      },
+      "estimated_total_gb": 1e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.001,
+      "gguf": {
+        "valid_header": true,
+        "metadata_complete": true,
+        "tensors_complete": true,
+        "header_error": null,
+        "version": 3,
+        "tensor_count": 2,
+        "tensor_count_read": 2,
+        "required_file_size": 19872,
+        "data_start": 288,
+        "truncated": false,
+        "truncation_detail": null,
+        "static_valid": true,
+        "status": "static_ok",
+        "reason": null,
+        "weights": {
+          "model_type": "dense",
+          "total_bytes": 19872,
+          "active_bytes": 19872,
+          "total_gb": 1.9872e-05,
+          "active_gb": 1.9872e-05,
+          "active_fraction": 1.0,
+          "active_source": "file_size_dense",
+          "expert_count": null,
+          "expert_used_count": null
+        }
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "dry_run"
+      }
+    },
+    {
+      "id": "M2",
+      "label": "Mock Dense Medium 9B Q4",
+      "slot": "M2",
+      "requested_architecture": "dense",
+      "quant": "Q4_K_M",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m2_dense.gguf",
+      "exists": true,
+      "size_bytes": 26400,
+      "status": "available",
+      "available_static": true,
+      "unavailable_reason": null,
+      "reason": null,
+      "architecture": "mockdense",
+      "model_name": "mock-dense-9b",
+      "expert_count": null,
+      "expert_used_count": null,
+      "parameter_count": null,
+      "total_gb": 2.64e-05,
+      "active_gb": 2.64e-05,
+      "weights": {
+        "model_type": "dense",
+        "total_bytes": 26400,
+        "active_bytes": 26400,
+        "total_gb": 2.64e-05,
+        "active_gb": 2.64e-05,
+        "active_fraction": 1.0,
+        "active_source": "file_size_dense",
+        "expert_count": null,
+        "expert_used_count": null
+      },
+      "estimated_total_gb": 1e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.001,
+      "gguf": {
+        "valid_header": true,
+        "metadata_complete": true,
+        "tensors_complete": true,
+        "header_error": null,
+        "version": 3,
+        "tensor_count": 2,
+        "tensor_count_read": 2,
+        "required_file_size": 26400,
+        "data_start": 288,
+        "truncated": false,
+        "truncation_detail": null,
+        "static_valid": true,
+        "status": "static_ok",
+        "reason": null,
+        "weights": {
+          "model_type": "dense",
+          "total_bytes": 26400,
+          "active_bytes": 26400,
+          "total_gb": 2.64e-05,
+          "active_gb": 2.64e-05,
+          "active_fraction": 1.0,
+          "active_source": "file_size_dense",
+          "expert_count": null,
+          "expert_used_count": null
+        }
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "dry_run"
+      }
+    },
+    {
+      "id": "M3",
+      "label": "Mock MoE 26B-A4B Q8",
+      "slot": "M3",
+      "requested_architecture": "moe",
+      "quant": "Q8_0",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m3_moe.gguf",
+      "exists": true,
+      "size_bytes": 22208,
+      "status": "available",
+      "available_static": true,
+      "unavailable_reason": null,
+      "reason": null,
+      "architecture": "mockmoe",
+      "model_name": "mock-moe-26b-a4b",
+      "expert_count": 8,
+      "expert_used_count": 2,
+      "parameter_count": null,
+      "total_gb": 2.2208e-05,
+      "active_gb": 8.704e-06,
+      "weights": {
+        "model_type": "moe",
+        "total_bytes": 22208,
+        "active_bytes": 8704,
+        "total_gb": 2.2208e-05,
+        "active_gb": 8.704e-06,
+        "active_fraction": 0.3919308357348703,
+        "active_source": "gguf_tensor_bytes_with_expert_used_ratio",
+        "expert_count": 8,
+        "expert_used_count": 2
+      },
+      "estimated_total_gb": 2e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.002,
+      "gguf": {
+        "valid_header": true,
+        "metadata_complete": true,
+        "tensors_complete": true,
+        "header_error": null,
+        "version": 3,
+        "tensor_count": 3,
+        "tensor_count_read": 3,
+        "required_file_size": 22208,
+        "data_start": 448,
+        "truncated": false,
+        "truncation_detail": null,
+        "static_valid": true,
+        "status": "static_ok",
+        "reason": null,
+        "weights": {
+          "model_type": "moe",
+          "total_bytes": 22208,
+          "active_bytes": 8704,
+          "total_gb": 2.2208e-05,
+          "active_gb": 8.704e-06,
+          "active_fraction": 0.3919308357348703,
+          "active_source": "gguf_tensor_bytes_with_expert_used_ratio",
+          "expert_count": 8,
+          "expert_used_count": 2
+        }
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "dry_run"
+      }
+    },
+    {
+      "id": "M4",
+      "label": "Mock Truncated MoE (394 bytes)",
+      "slot": "M4",
+      "requested_architecture": "moe",
+      "quant": "Q8_0",
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m4_truncated_394bytes.gguf",
+      "exists": true,
+      "size_bytes": 394,
+      "status": "model_unavailable",
+      "available_static": false,
+      "unavailable_reason": "truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)",
+      "reason": "truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)",
+      "architecture": "mockmoe",
+      "model_name": "mock-moe-truncated",
+      "expert_count": 8,
+      "expert_used_count": 2,
+      "parameter_count": null,
+      "total_gb": 3.94e-07,
+      "active_gb": 3.94e-07,
+      "weights": {
+        "model_type": "moe",
+        "total_bytes": 394,
+        "active_bytes": 394,
+        "total_gb": 3.94e-07,
+        "active_gb": 3.94e-07,
+        "active_fraction": 1.0,
+        "active_source": "gguf_tensor_bytes_with_expert_used_ratio",
+        "expert_count": 8,
+        "expert_used_count": 2
+      },
+      "estimated_total_gb": 2e-05,
+      "estimated_active_gb": 1e-05,
+      "estimated_peak_unified_gb": 0.002,
+      "gguf": {
+        "valid_header": true,
+        "metadata_complete": true,
+        "tensors_complete": true,
+        "header_error": null,
+        "version": 3,
+        "tensor_count": 2,
+        "tensor_count_read": 2,
+        "required_file_size": 13440,
+        "data_start": 384,
+        "truncated": true,
+        "truncation_detail": {
+          "expected_min_bytes": 13440,
+          "actual_bytes": 394,
+          "missing_bytes": 13046
+        },
+        "static_valid": false,
+        "status": "model_unavailable",
+        "reason": "truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)",
+        "weights": {
+          "model_type": "moe",
+          "total_bytes": 394,
+          "active_bytes": 394,
+          "total_gb": 3.94e-07,
+          "active_gb": 3.94e-07,
+          "active_fraction": 1.0,
+          "active_source": "gguf_tensor_bytes_with_expert_used_ratio",
+          "expert_count": 8,
+          "expert_used_count": 2
+        }
+      },
+      "load_check": {
+        "performed": false,
+        "ok": null,
+        "reason": "skipped"
+      }
+    }
+  ],
+  "deviations": [
+    {
+      "id": "DEV-01",
+      "fact": "Verified Spark environment: ~/llama.cpp/build/bin/ contains only llama-server and llama-quantize; llama-bench and llama-cli are absent.",
+      "handling": "01_run_llama_bench.py measures Suite A/B through llama-server /completion response timings (non-streaming, warm-up excluded, unique prompts, --cache-reuse 0 --no-context-shift). llama-bench JSON parsing is implemented and auto-detected if the binary becomes available."
+    },
+    {
+      "id": "DEV-02",
+      "fact": "The 4th cached matrix GGUF (~/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf) is only 394 MB and likely truncated/invalid.",
+      "handling": "00_preflight.py validates GGUF header/metadata/expected tensor-file size and optionally performs a llama-server load/health check; invalid models are recorded as model_unavailable with reason. 01/02 skip unavailable models and continue the remaining matrix; artifacts report the missing model honestly."
+    },
+    {
+      "id": "DEV-03",
+      "fact": "The server must bind strictly to 127.0.0.1:8105 and terminate only its own Popen child.",
+      "handling": "Server runtime validates loopback host and off-limits ports, starts llama-server via Popen with stderr log capture, and stops only its own process (terminate/wait/kill own PID) in finally blocks."
+    },
+    {
+      "id": "DEV-04",
+      "fact": "EXP-05 runs solo; external GPU utilization must be logged at 1 Hz and runs tagged contended=true when external usage >= 10%.",
+      "handling": "03_telemetry_sampler.py logs nvidia-smi device metrics and an external_gpu_util_pct column at 1 Hz (nvidia-smi pmon attribution when available, idle-baseline fallback). 01/02 compute median/max external utilization per cell and set contended flag at threshold 10%."
+    },
+    {
+      "id": "DEVIATION_LLAMA_BENCH_ABSENT",
+      "fact": "llama-bench not found/executable at /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/mock_bin/llama-bench",
+      "handling": "Suite A/B measurements use llama-server /completion timings (server primary path); llama-bench JSON parser remains available if binary appears."
+    },
+    {
+      "id": "MODEL_UNAVAILABLE_M4",
+      "fact": "M4 (/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-05-fisica-del-hardware-prefill-decode-y-ancho-de-banda/results/dry_run/mock/models/m4_truncated_394bytes.gguf) is unavailable: truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)",
+      "handling": "Recorded as model_unavailable; runners skip this model and continue with remaining models."
+    }
+  ],
+  "warnings": [
+    "nvidia-smi unavailable; GPU metrics/contention attribution disabled",
+    "libggml-cuda.so not detected in llama.cpp bin directory",
+    "1 of 5 models unavailable; remaining models will be benchmarked honestly with skipped entries recorded"
+  ],
+  "errors": [],
+  "summary": {
+    "models_available": [
+      "M1",
+      "M1b",
+      "M2",
+      "M3"
+    ],
+    "models_unavailable": [
+      {
+        "id": "M4",
+        "reason": "truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)"
+      }
+    ],
+    "benchmark_plan": [
+      {
+        "model_id": "M1",
+        "status": "available",
+        "active_gb": 1.7696e-05,
+        "total_gb": 1.7696e-05,
+        "reason": null
+      },
+      {
+        "model_id": "M1b",
+        "status": "available",
+        "active_gb": 1.9872e-05,
+        "total_gb": 1.9872e-05,
+        "reason": null
+      },
+      {
+        "model_id": "M2",
+        "status": "available",
+        "active_gb": 2.64e-05,
+        "total_gb": 2.64e-05,
+        "reason": null
+      },
+      {
+        "model_id": "M3",
+        "status": "available",
+        "active_gb": 8.704e-06,
+        "total_gb": 2.2208e-05,
+        "reason": null
+      },
+      {
+        "model_id": "M4",
+        "status": "model_unavailable",
+        "active_gb": 3.94e-07,
+        "total_gb": 3.94e-07,
+        "reason": "truncated_gguf: file has 394 bytes, expected at least 13440 bytes (missing 13046)"
+      }
+    ]
+  }
+}
