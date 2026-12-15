@@ -25,3 +25,7 @@ Física del hardware: prefill vs decode, escalado de KV-cache 1k/8k/32k, cuantiz
 1. Correr tests mock del parser de timings/métricas, generador de prompts únicos y selección de `anomalies_top10` (exactamente 10).
 2. Generar `results/dry_run_report.json` con evidencia de checks.
 3. Sincronizar a Spark y ejecutar en solitario con telemetría 1 Hz.
+
+## Actualización (cierre Cold Staging)
+
+Cold Staging completado: scripts, datasets auditados, `requirements.lock` y `results/dry_run_report.json` presentes. Dry-run CPU/mock ejecutado; NO hubo ejecución real en Spark. Próximo paso: Hot Burst en `dgx-spark` cuando se retome.
